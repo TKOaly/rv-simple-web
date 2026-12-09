@@ -25,8 +25,8 @@ export default async function BarPlot(x_min: number, x_max: number, data: Map<nu
         }).join("|")
         fills.push(<pre key={i}>|{s}|{(i % 2 == 0 ? " " + formatMoney(Math.round(y_max * (1 - ((i) / height)))) + "€" : "")}</pre>)
     }
-    return <>
+    return <div style={{ overflowX: "auto" }}>
         {fills}
-        <p>|{x_labels}|</p>
-    </>
+        <pre>|{x_labels}|</pre>
+    </div>
 }
