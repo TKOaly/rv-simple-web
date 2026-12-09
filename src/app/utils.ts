@@ -1,6 +1,6 @@
 export const API_URL = process.env.API_URL || "http://localhost:4040"
-import { decode } from "jsonwebtoken";
 import { cookies } from "next/headers"
+import { isJwtValid } from "../token"
 
 export function formatMoney(cents: number): string {
     if (cents < 0) {
@@ -17,14 +17,7 @@ export function formatDate(date: Date): string {
 
 export async function isTokenValid(): Promise<boolean> {
     const cookie = await cookies().then(x => x.get("accessToken"))
-    if (!cookie?.value)
-        return false
-
-    const payload = decode(cookie.value)
-
-    if (!payload || typeof payload === "string" || payload.exp === undefined)
-        return false
-    return payload.exp > Date.now() / 1000
+    return isJwtValid(cookie?.value)
 }
 
 export interface UserResponse {

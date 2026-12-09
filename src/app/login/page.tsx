@@ -5,9 +5,10 @@ import { isTokenValid } from "../utils"
 export default async function Page({
     searchParams,
 }: {
-    searchParams: { [key: string]: string | string[] | undefined }
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
-    const redirectUrl = (typeof searchParams.redir === "string") ? searchParams.redir : "/userInfo";
+    const { redir } = await searchParams;
+    const redirectUrl = (typeof redir === "string") ? redir : "/userInfo";
     if (await isTokenValid()) {
         redirect(redirectUrl)
     }
