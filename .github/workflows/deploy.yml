@@ -20,5 +20,6 @@ jobs:
               uses: docker/build-push-action@v7
               with:
                 push: true
+                pull: true
                 tags: ${{secrets.REGISTRY_URL}}/rv-simple-web:latest
         
